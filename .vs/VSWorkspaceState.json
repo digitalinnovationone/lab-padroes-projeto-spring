@@ -1,0 +1,19 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\main",
+    "\\src\\main\\java",
+    "\\src\\main\\java\\one",
+    "\\src\\main\\java\\one\\digitalinnovation",
+    "\\src\\main\\java\\one\\digitalinnovation\\gof",
+    "\\src\\main\\java\\one\\digitalinnovation\\gof\\service",
+    "\\src\\test",
+    "\\src\\test\\java",
+    "\\src\\test\\java\\one",
+    "\\src\\test\\java\\one\\digitalinnovation",
+    "\\src\\test\\java\\one\\digitalinnovation\\gof"
+  ],
+  "SelectedNode": "\\src\\main\\java\\one\\digitalinnovation\\gof\\model\\ClienteRepository.java",
+  "PreviewInSolutionExplorer": false
+}
