@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import one.digitalinnovation.gof.dto.ClienteRequest;
 import one.digitalinnovation.gof.model.Cliente;
 import one.digitalinnovation.gof.service.ClienteService;
 
@@ -24,6 +27,8 @@ import one.digitalinnovation.gof.service.ClienteService;
 @RestController
 @RequestMapping("clientes")
 public class ClienteRestController {
+
+	private static final String EXEMPLO_CLIENTE = "{\n  \"nome\": \"\",\n  \"cep\": \"\"\n}";
 
 	@Autowired
 	private ClienteService clienteService;
@@ -39,15 +44,21 @@ public class ClienteRestController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Cliente> inserir(@RequestBody Cliente cliente) {
-		clienteService.inserir(cliente);
-		return ResponseEntity.ok(cliente);
+	@io.swagger.v3.oas.annotations.parameters.RequestBody(
+			description = "Preencha o nome e o CEP (ex.: 01001000); o restante do endereço é preenchido pelo ViaCEP.",
+			content = @Content(mediaType = "application/json",
+					examples = @ExampleObject(name = "Cliente", value = EXEMPLO_CLIENTE)))
+	public ResponseEntity<Cliente> inserir(@RequestBody ClienteRequest request) {
+		return ResponseEntity.ok(clienteService.inserir(request));
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody Cliente cliente) {
-		clienteService.atualizar(id, cliente);
-		return ResponseEntity.ok(cliente);
+	@io.swagger.v3.oas.annotations.parameters.RequestBody(
+			description = "Preencha o nome e o CEP (ex.: 01001000); o restante do endereço é preenchido pelo ViaCEP.",
+			content = @Content(mediaType = "application/json",
+					examples = @ExampleObject(name = "Cliente", value = EXEMPLO_CLIENTE)))
+	public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody ClienteRequest request) {
+		return ResponseEntity.ok(clienteService.atualizar(id, request));
 	}
 
 	@DeleteMapping("/{id}")
