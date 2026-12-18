@@ -1,5 +1,6 @@
 package one.digitalinnovation.gof.service;
 
+import one.digitalinnovation.gof.dto.ClienteRequest;
 import one.digitalinnovation.gof.model.Cliente;
 
 /**
@@ -15,9 +16,9 @@ public interface ClienteService {
 
 	Cliente buscarPorId(Long id);
 
-	void inserir(Cliente cliente);
+	Cliente inserir(ClienteRequest request);
 
-	void atualizar(Long id, Cliente cliente);
+	Cliente atualizar(Long id, ClienteRequest request);
 
 	void deletar(Long id);
 
