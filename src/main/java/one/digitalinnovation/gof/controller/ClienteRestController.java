@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import one.digitalinnovation.gof.model.Cliente;
 import one.digitalinnovation.gof.service.ClienteService;
 
+import java.util.List;
+
 /**
  * Esse {@link RestController} representa nossa <b>Facade</b>, pois abstrai toda
  * a complexidade de integrações (Banco de Dados H2 e API do ViaCEP) em uma
@@ -54,5 +56,16 @@ public class ClienteRestController {
 	public ResponseEntity<Void> deletar(@PathVariable Long id) {
 		clienteService.deletar(id);
 		return ResponseEntity.ok().build();
+	}
+
+	@GetMapping("/clientes/{cep}")
+	public ResponseEntity<List<Cliente>> buscarClientesPeloCep(@PathVariable String cep) {
+		try {
+			return ResponseEntity.ok(clienteService.buscarClientesPorCep(cep));
+		} catch (IllegalArgumentException ex) {
+			//TODO: Add mensagem de erro no body
+			return ResponseEntity.badRequest().build();
+		}
+
 	}
 }
