@@ -2,6 +2,9 @@ package one.digitalinnovation.gof.service;
 
 import one.digitalinnovation.gof.model.Cliente;
 
+import java.util.List;
+import java.util.Optional;
+
 /**
  * Interface que define o padrão <b>Strategy</b> no domínio de cliente. Com
  * isso, se necessário, podemos ter multiplas implementações dessa mesma
@@ -21,4 +24,5 @@ public interface ClienteService {
 
 	void deletar(Long id);
 
+	List<Cliente> buscarClientesPorCep(String cep);
 }
